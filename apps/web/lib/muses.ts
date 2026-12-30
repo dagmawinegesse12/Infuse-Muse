@@ -21,6 +21,8 @@ export type Muse = {
    * showing a photograph.
    */
   image: string | null;
+  /** CSS object-position for the crop, where the centre would cut the subject. */
+  position?: string;
   alt: string;
   blurb: string;
   /** Slug of the blend this work is shown alongside. */
@@ -50,7 +52,7 @@ export const MUSES: Muse[] = [
     slug: 'the-dreamer',
     name: 'The Dreamer',
     image: '/images/muses/the-dreamer.jpg',
-    alt: 'A woman with a full amber halo of hair, face lifted, eyes closed',
+    alt: 'A woman with a full dark halo of hair, face lifted, eyes closed, against deep blue',
     blurb:
       'The Dreamer occupies the threshold between waking and sleep, a territory the practical dismiss as distraction, but which functions in fact as a kind of fidelity: to a life still being drafted, to a self not yet finished arriving. This is not escapism. It is preparation conducted in a register most people have stopped listening to.',
     pairsWith: 'lavender-lullaby',
@@ -59,19 +61,20 @@ export const MUSES: Muse[] = [
     slug: 'the-romantic',
     name: 'The Romantic',
     image: '/images/muses/romance.jpg',
-    alt: 'Two clasped hands in deep red against burnt orange, a ring catching the light',
+    alt: 'Two raised hands painted in deep reds against a red-orange ground, a ring catching the light',
     blurb:
       'The Romantic is a study in unhurried devotion. Not the performance of love. The architecture of it. A letter drafted and reconsidered, a window left open through winter, a preference for one rose over an arrangement of many. Where others move toward conquest, the Romantic moves towards attention, treating tenderness as a discipline rather than a mood.',
     pairsWith: 'rose-vitalitea',
   },
   {
-    // The painting arrived later than the other four. It is landscape where
-    // they are portrait, so the grid crops it to the two figures; the full
-    // composition shows on mobile, where the tile is 4:3.
+    // Landscape where the other four are portrait. A centred portrait crop
+    // cuts off the younger man, so the crop sits right of centre to keep both
+    // faces; the full composition shows on mobile, where the tile is 4:3.
     slug: 'the-old-soul',
     name: 'The Old-Soul',
     image: '/images/muses/the-old-soul.jpg',
-    alt: 'An oil painting of an elderly white-haired man in conversation with a younger man across a desk, in a lamplit study lined with books',
+    position: '72% 50%',
+    alt: 'A painting of an elderly white-haired man talking with a younger man over tea and an open book, in a study lined with books',
     blurb:
       'The Old-Soul carries a gravity that seems borrowed from an earlier century. A preference for letters over messages, for rooms with history in their walls. This is not just nostalgia, it is loyalty extended toward whatever has already proven itself worth keeping.',
     pairsWith: 'classic-thyme',

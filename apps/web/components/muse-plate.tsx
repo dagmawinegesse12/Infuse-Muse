@@ -30,6 +30,7 @@ export function MusePlate({
         priority={priority}
         sizes={sizes}
         className="object-cover"
+        style={muse.position ? { objectPosition: muse.position } : undefined}
       />
     );
   }
